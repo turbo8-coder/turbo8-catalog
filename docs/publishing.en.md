@@ -12,9 +12,9 @@
 
 ## Publish to your own GitHub source
 
-1. Select SAVE SOURCE TEMPLATE in this guide and unzip it. Create an empty public GitHub repository and put the extracted files at its root. Include the hidden .github directory. Check that .github/workflows/publish.yml appears on the default branch.
+1. In Turbo8, open PUBLISH → Cartridge publishing guide and select SAVE SOURCE TEMPLATE and unzip it. Create an empty public GitHub repository and put the extracted files at its root. Include the hidden .github directory. Check that .github/workflows/publish.yml appears on the default branch.
 
-2. For each game, choose PUBLISH → CARTRIDGE ZIP, enable INCLUDE COVER IMAGE and select EXPORT CARTRIDGE. Put the ZIP in cartridges/ and give each game a distinct filename. Each ZIP can be up to 32 MiB. Its cover must be a 256 × 144 PNG of up to 128 KiB.
+2. For each game, choose PUBLISH → CARTRIDGE ZIP, enable INCLUDE COVER IMAGE and select EXPORT CARTRIDGE. To share concept images and sprite sheets with the cartridge, also select INCLUDE AI WORK FILES. Gameplay screenshots are excluded. Put the ZIP in cartridges/ and give each game a distinct filename. Each ZIP can be up to 32 MiB. Its cover must be a 256 × 144 PNG of up to 128 KiB.
 
 3. Commit and push the template and ZIPs to the default branch. On GitHub, open Actions → Publish Turbo8 cartridges → Run workflow and select that branch. When the run succeeds, open the Latest release and check for catalog-v2.json. Run the workflow whenever you want to publish changes.
 

@@ -4,19 +4,17 @@
 
 ## English
 
-### Start with ChatGPT / Codex — recommended
+### Choose how to use GPT-6 Astra
 
-For AI-assisted game creation, **ChatGPT / Codex is our first choice**. We
-recommend **GPT-6 Astra** as our quality-first choice; **GPT-6.1 Sol** is also a
-good option, **when available to your account**. This is a Turbo8 recommendation,
-not a promise of access or a change to your saved model.
+Turbo8 recommends **GPT-6 Astra** when your account offers it. In builds with the three-route wizard, open **CREATE WITH AI** or **AI Config → AI SETUP WIZARD**. On desktop choose:
 
-1. Open **CREATE WITH AI** or the editor's **AI** feature. If you have not set up
-   AI, the **Choose how to connect** wizard opens with two direct choices.
-   Choose **USE CODEX** in the recommended **Codex / ChatGPT** card, or
-   **USE API KEY** for your own provider. Codex requires Codex App or Codex CLI
-   installed on this computer; API mode does not. The **First-time Guide ↗**
-   link lives in the header, separate from the navigation buttons.
+- **SET UP CODEX** to sign in with ChatGPT. Follow the steps below or the [Codex guide](codex-setup.md).
+- **SET UP WORKBUDDY** to install or connect CodeBuddy CLI, sign in and select a model. Follow the [WorkBuddy guide](workbuddy-setup.md).
+- **SET UP API** to use an OpenAI API key or another supported provider. This route is also available on mobile. See [API setup](api-setup.md).
+
+### Connect with Codex
+
+1. Select **SET UP CODEX**.
 2. Read the connection status. Turbo8 checks for a local Codex engine and Node.js,
    including supported copies bundled with Codex App / ChatGPT. If something is
    missing, follow the [Codex installation guide](codex-setup.md). Install only
@@ -35,7 +33,7 @@ grant access. See [official OpenAI authentication guidance](https://learn.chatgp
 
 ### Alternative: use an API key
 
-Choose **USE API KEY** if you prefer your own API provider or are on a device
+Choose **SET UP API** if you prefer your own API provider or are on a device
 without the desktop Codex connection. No Codex or Node.js installation is needed
 for this route.
 
@@ -80,18 +78,17 @@ guides; this documentation does not imply a new download has been published.
 
 ## 中文
 
-### 首选 ChatGPT / Codex，推荐 GPT-6
+### 选择 GPT-6 Astra 的连接方式
 
-对于 Turbo8 的 AI 游戏创作，我们**首选 ChatGPT / Codex 连接方式**，并推荐
-**GPT-6 系列**：追求极致创作效果，首选 **GPT-6 Astra**；**GPT-6.1 Sol** 也是
-可选方案。请以你账户实际返回的可用模型
-为准；推荐不代表账户一定有权限，也不会替换已保存的模型。
+如果账号提供 **GPT-6 Astra**，Turbo8 推荐优先选用。在包含新版向导的版本中，打开 **CREATE WITH AI** 或 **AI Config → AI SETUP WIZARD**。桌面端有三个入口：
 
-1. 点击 **CREATE WITH AI** 或编辑器里的 **AI**。尚未配置时会出现
-   **Choose how to connect** 向导，可以直接二选一。推荐的 **Codex / ChatGPT**
-   卡片点击 **USE CODEX**；自己的 API 服务点击 **USE API KEY**。
-   Codex 方式需要在本机安装 Codex App 或 Codex CLI；API 方式不需要。
-   **First-time Guide ↗** 位于标题区，与底部导航操作分开。
+- **SET UP CODEX** 使用 ChatGPT 账号登录，可按下方步骤操作或参阅 [Codex 指南](codex-setup.md#中文)。
+- **SET UP WORKBUDDY** 安装或连接 CodeBuddy CLI，再登录并选模型。详见 [WorkBuddy 指南](workbuddy-setup.md#中文)。
+- **SET UP API** 使用 OpenAI API Key 或其他支持的服务商，移动端也可使用。详见 [API 指南](api-setup.md#中文)。
+
+### 通过 Codex 连接
+
+1. 选择 **SET UP CODEX**。
 2. 查看连接状态。Turbo8 会检查本机 Codex 引擎与 Node.js，也会查找支持的
    Codex App / ChatGPT 内置组件。缺什么才安装什么：按照
    [Codex 安装指南](codex-setup.md#中文)在**运行 Turbo8 的同一台电脑**安装，
@@ -109,7 +106,7 @@ guides; this documentation does not imply a new download has been published.
 ### 另一种方式：API 密钥
 
 如果你希望使用自己的 API 服务，或设备不能使用桌面 Codex 连接，可以选择
-**USE API KEY**。此方式不需要安装 Codex 或 Node.js。
+**SET UP API**。此方式不需要安装 Codex 或 Node.js。
 
 1. 选择 **OpenAI** 或 **Custom**。**先填 BASE URL**，再填 **API KEY** 与服务商
    提供的准确 **MODEL** ID。修改 URL 会清空密钥，避免误发到另一个地址。

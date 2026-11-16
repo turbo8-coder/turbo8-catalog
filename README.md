@@ -1,6 +1,8 @@
 # turbo8-catalog
 Turbo8 community cartridge catalog and versioned downloads
 
+[First-time setup / 首次设置](docs/first-time-guide.md) · [WorkBuddy](docs/workbuddy-setup.md) · [Publish a cartridge](docs/publishing.en.md) · [发布卡带](docs/publishing.zh-CN.md)
+
 ## Automated submission checks
 
 The `Review cartridge` workflow executes tooling from trusted `main`, not from

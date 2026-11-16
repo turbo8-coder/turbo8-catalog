@@ -9,6 +9,10 @@ using your provider's credentials. This mode does **not** need Codex CLI or
 Node.js. If you want ChatGPT sign-in instead, choose **Codex** and follow the
 separate guide linked above.
 
+### WorkBuddy account on desktop
+
+Install Node.js and the [official CodeBuddy CLI](https://www.codebuddy.ai/docs/cli/installation). In **AI Config → Provider → WorkBuddy**, choose **Create International Account** to open the international site, then **Login → Sign Up**. Choose **Connect International** to sign in through the CLI. Turbo8 remembers the verified site for that account. Developer Mode also offers Chinese Site. **Sign Out** also signs out the local CLI. Reconnect to switch sites. Save your provider selection. The account needs CLI access and requests use WorkBuddy credits. **Automatic** queries the account catalog and prefers full-capability model tiers; Settings and the setup wizard also let you choose a specific account model. The Credits links open your account portal. Each Turbo8 chat keeps its own CodeBuddy session. ImageGen and WebSearch are available automatically when supported by your CLI and account. If the CLI reports a missing image model, run `/model:text-to-image` in CodeBuddy to select an available model.
+
 ### Recommended: OpenAI GPT-6 / GPT-6.1
 
 We recommend the **OpenAI GPT-6 family** for AI-assisted game creation in Turbo8.
@@ -38,7 +42,7 @@ starting point; do not select None or Minimal for this model. See the
 If your account cannot access it, choose another documented model you can access
 and check its tool/protocol support. This example does not change your saved model.
 
-Click **SAVE SETTINGS**, then **TEST CONNECTION / PROTOCOL**. Once that succeeds,
+Use **CAPABILITY TEST** in AI Config, then click **SAVE**. Once that succeeds,
 try a small game-editing request to check tool calling as well.
 
 ### Example 2: APIKEY.FAN (third-party gateway)
@@ -61,8 +65,7 @@ The [provider's public quick-start example](https://apikey.fan/) lists this base
 URL and Responses protocol, but uses GPT-6.1 Sol. This Turbo8 example chooses
 GPT-6 Astra; confirm that your key/group supports that exact model before use.
 See also its [integration docs](https://apikey.fan/docs).
-In Turbo8, set the endpoint **before** the key, use **FETCH MODELS** or **MANUAL
-INPUT**, then save and test. Do not enter the website URL `https://apikey.fan/`
+In Turbo8, set the endpoint **before** the key, use **GET MODELS & AUTO CONFIG** or **MANUAL**, then save and test. Do not enter the website URL `https://apikey.fan/`
 or append `/responses`. Custom + Auto normally selects Chat Completions, so this
 example requires choosing **Responses** yourself.
 
@@ -72,6 +75,30 @@ requests and relevant editor context, and controls its own billing and routing.
 Check its terms/privacy policy before use. A successful connection test does not
 prove tool calling, web search or every advertised model works in Turbo8.
 
+### Zhipu
+
+Choose **Zhipu**, enter your BigModel API key and keep **Auto**. The default text model is `glm-5.3`.
+
+With the official Zhipu base URL `https://open.bigmodel.cn/api/paas/v4`, keep the chat protocol on **Auto**. The **WEB SEARCH** checkbox defaults to on and uses the standalone `/web_search` API with `search_std`.
+
+the image generation check in **CAPABILITY TEST** and concept previews use the same Zhipu key with the separate `glm-image` model. One test generates one image and may incur a charge.
+
+### Kimi K3
+
+Enable **Developer Mode**, then choose **Kimi (China)** or **Kimi (International)**, enter your Moonshot API key and keep **Auto**. The preset uses
+`kimi-k3` for chat, image understanding and Turbo8 editor tools. [Kimi K3 guide](https://platform.kimi.com/docs/guide/kimi-k3-quickstart)
+
+In AI Config, **WEB SEARCH** appears below **API KEY**. Check **WEB SEARCH** and click **CAPABILITY TEST** to test your regional key.
+
+### MiniMax game creation
+
+Enable **Developer Mode**, then choose **MiniMax (China)** or **MiniMax (International)**, enter your regional key and keep **Auto**. The default model
+is `MiniMax-M3.1-Flash`. Use `https://api.minimax.cn/anthropic` for China or
+`https://api.minimax.io/anthropic` for international accounts. The agent can
+send reference images and playtest frames with its messages. It calls `image-01`
+for concept art and original game artwork. Generated images appear in chat.
+The web search row in **CAPABILITY TEST** checks the search entitlement of the selected key separately.
+
 ### Quick setup
 
 1. Obtain an API key from the provider's own dashboard. Confirm model access and
@@ -79,20 +106,20 @@ prove tool calling, web search or every advertised model works in Turbo8.
    [Subscription and API usage are separate](https://learn.chatgpt.com/docs/pricing).
    For OpenAI, start with the [official API quickstart](https://developers.openai.com/api/docs/quickstart)
    and [API key dashboard](https://platform.openai.com/api-keys).
-2. In Turbo8, open **Settings → AI settings** and choose **OpenAI** or **Custom**.
+2. In Turbo8, open **Settings → AI settings** and choose **OpenAI**, **Zhipu** or **Custom**.
    Additional provider presets are experimental and require Developer Mode in
-   Turbo8. You do not need to enable it for OpenAI or Custom.
+   Turbo8, including both MiniMax regions.
 3. Set **ENDPOINT first**, then **API KEY**. Editing the endpoint clears the key
    field deliberately, to reduce accidental credential reuse on another host.
-4. Click **FETCH MODELS**, then choose a model available to your account. If model
-   listing is unsupported, use **MANUAL INPUT** and enter the exact provider model
+4. Click **GET MODELS & AUTO CONFIG**, then choose a model available to your account. If model
+   listing is unsupported, use **MANUAL** and enter the exact provider model
    ID. Listing a model does not prove that your account can run it.
 5. Use the protocol in the relevant example above; otherwise start with
    **Auto (recommended)** under **API PROTOCOL**. Choose **Provider
    default** for reasoning effort if the model does not support reasoning controls.
-6. Click **SAVE SETTINGS**, then **TEST CONNECTION / PROTOCOL**. The test sends a
-   small real request and may incur charges. Review its response and protocol.
-   A successful text test is not a full tool-calling/game-creation compatibility test.
+6. In builds with **CAPABILITY TEST**, run it from AI Config, then click **SAVE**. The six checks cover connection, web search, image understanding, image generation, cartridge editing, and run/input. Tests make real requests and may consume paid quota, including one image generation attempt.
+
+**Reduce TPD** is off by default in builds that include it. Enable it to send a shorter guide and look up tool details on demand. API chats also condense older successful tool exchanges. Your provider sets the daily limit.
 
 ### Base URLs and protocols
 
@@ -103,7 +130,12 @@ documentation and your account permissions.
 | Turbo8 provider | Preset ENDPOINT | Auto selection |
 | --- | --- | --- |
 | OpenAI | `https://api.openai.com/v1` | Responses at this official URL |
+| Zhipu | `https://open.bigmodel.cn/api/paas/v4` | Chat Completions |
 | Custom | Your provider's documented base URL | Chat Completions, except recognized official URLs |
+| Kimi (China) | `https://api.moonshot.cn/v1` | Chat Completions |
+| Kimi (International) | `https://api.moonshot.ai/v1` | Chat Completions |
+| MiniMax (International, experimental) | `https://api.minimax.io/anthropic` | Anthropic Messages |
+| MiniMax (China, experimental) | `https://api.minimax.cn/anthropic` | Anthropic Messages |
 | Anthropic (experimental) | `https://api.anthropic.com/v1` | Anthropic Messages |
 | DeepSeek (experimental) | `https://api.deepseek.com/v1` | Chat Completions |
 | OpenRouter (experimental) | `https://openrouter.ai/api/v1` | Chat Completions |
@@ -122,10 +154,10 @@ an endpoint implementing that protocol.
 
 ### Search, local models and costs
 
-- **PROVIDER WEB SEARCH** is optional. Turbo8's Auto enables it only for the
-  official OpenAI Responses endpoint. Other endpoints need compatible hosted
+- **PROVIDER WEB SEARCH** is optional. The checkbox defaults to on for the
+  official Zhipu, Kimi and MiniMax endpoints and the official OpenAI Responses endpoint. Other endpoints need compatible hosted
   `web_search` support and explicit configuration; search can add charges.
-  **TEST WEB SEARCH** also makes a real request. Disable it if unsupported.
+  The web search check also makes a real request. Disable it if unsupported.
 - A local server may not require a key, but it must already be running and expose
   the compatible API. Model installation and server configuration happen outside
   Turbo8. Local models still need adequate tool-calling capability for editing.
@@ -158,6 +190,10 @@ API 模式直接连接你选择的服务商，不需要安装 Codex CLI 或 Node
 账号登录，请切到 **Codex**，参阅[另一份指引](codex-setup.md)。ChatGPT 订阅不是 API
 余额；API 权限、计费和用量请在对应服务商的后台确认。
 
+### 桌面版使用 WorkBuddy 账号
+
+安装 Node.js 和[官方 CodeBuddy CLI](https://www.codebuddy.ai/docs/cli/installation)。在 **AI Config → Provider → WorkBuddy** 中点击 **Create International Account**，在国际站选择 **Login → Sign Up** 创建账号，再点 **Connect International** 登录并保存。Turbo8 会记住该账号已验证的站点。开发者模式也可选择国内站。**Sign Out** 会同时退出本机 CLI，再次连接即可换站。需具备 CLI 访问权益，使用时消耗 WorkBuddy 积分。**Automatic** 根据账号的可用模型优先选择完整能力档，设置页和设置向导都可以手选账号可用的模型。通过 **Credits** 链接可查看官网账户用量。每个 Turbo8 聊天会单独保存对应的 CodeBuddy 会话。连接后自动启用 CLI 和账号支持的生图与搜索工具。如果 CLI 提示缺少生图模型，可在 CodeBuddy 中输入 `/model:text-to-image` 选择账号可用的模型。
+
 ### 推荐使用 OpenAI GPT-6 / GPT-6.1
 
 推荐使用 **OpenAI GPT-6 系列**进行 Turbo8 AI 游戏创作。追求极致效果首选
@@ -185,7 +221,7 @@ API 模式直接连接你选择的服务商，不需要安装 Codex CLI 或 Node
 如果账号暂时没有权限，请自行选择有权限的模型并确认其工具调用和协议支持；
 本示例不会替换你已保存的模型设置。
 
-点 **SAVE SETTINGS**，再点 **TEST CONNECTION / PROTOCOL**；连接成功后，
+在 AI Config 点 **CAPABILITY TEST**，再点 **SAVE**；连接成功后，
 再尝试一个小型游戏修改请求，检查工具调用是否正常。
 
 ### 案例二：APIKEY.FAN 第三方中转
@@ -207,7 +243,7 @@ API 模式直接连接你选择的服务商，不需要安装 Codex CLI 或 Node
 但服务商示例使用的是 GPT-6.1 Sol。本 Turbo8 案例统一选 GPT-6 Astra，使用前须确认
 你的密钥／分组支持这个准确的模型 ID；也可查看其[接入文档](https://apikey.fan/docs)。
 在 Turbo8 中**先填地址，再填密钥**，
-用 **FETCH MODELS** 获取模型或用 **MANUAL INPUT** 手动填写，再保存并测试。
+用 **GET MODELS & AUTO CONFIG** 获取模型或用 **MANUAL** 手动填写，再保存并测试。
 不要把网站首页 `https://apikey.fan/` 当成 API 地址，也不要在地址后附加 `/responses`。
 Custom 的 Auto 通常会选择 Chat Completions，因此本案例必须手动选择 **Responses**。
 
@@ -216,19 +252,41 @@ APIKEY.FAN 不是 OpenAI 官方 API；中转服务会接收请求和相关编辑
 计费与路由由它管理，使用前请阅读其条款和隐私政策。连接成功也不代表工具调用、
 联网搜索和所有宣传模型都已在 Turbo8 中验证可用。
 
+### 使用智谱
+
+选择 **Zhipu**，填入智谱开放平台 API Key，保留 **Auto**。默认文本模型为 `glm-5.3`。
+
+智谱的 Endpoint 填 `https://open.bigmodel.cn/api/paas/v4`，聊天协议选 **Auto**。**WEB SEARCH** 默认勾选，编辑器会使用独立的 `/web_search` 接口和 `search_std` 引擎。
+
+**CAPABILITY TEST** 的生图项和游戏概念图使用同一个智谱 Key 调用独立模型 `glm-image`。每次测试会实际生成一张图片，可能产生费用。
+
+### 使用 Kimi K3
+
+开启 **Developer Mode** 后选择 **Kimi (China)** 或 **Kimi (International)**，填入 Kimi 开放平台的 API Key，协议保留 **Auto**。预设模型为 `kimi-k3`，可对话、查看参考图或试玩截图、调用编辑器工具。[Kimi K3 官方指南](https://platform.kimi.com/docs/guide/kimi-k3-quickstart)
+
+**AI Config → API KEY** 下方有 **WEB SEARCH**。勾选后运行 **CAPABILITY TEST** 即可测试所选区域的 Key。
+
+### 使用 MiniMax 制作游戏
+
+开启 **Developer Mode** 后选择 **MiniMax (China)** 或 **MiniMax (International)**，填入所属区域的 Key，协议保留 **Auto**。默认模型为
+`MiniMax-M3.1-Flash`。国内使用 `https://api.minimax.cn/anthropic`，国际站使用
+`https://api.minimax.io/anthropic`。参考图和试玩截图可以随消息发给模型；
+概念图和游戏美术由 `image-01` 生成，生成图保存在聊天中。可以用
+**CAPABILITY TEST** 的联网搜索项验证该 Key 的搜索权限。
+
 ### 配置顺序
 
 1. 在服务商自己的后台创建 API Key，并确认可用模型、余额或计费方式。
-2. 打开 **Settings → AI settings**，选择 **OpenAI** 或 **Custom**。其他实验性预设
-   需要 Turbo8 的 Developer Mode；使用 OpenAI / Custom 不需要开启它。
+2. 打开 **Settings → AI settings**，选择 **OpenAI**、**Zhipu** 或 **Custom**。MiniMax 中国、国际及其他实验性预设需要开启 **Developer Mode**。
 3. **先填 ENDPOINT，再填 API KEY**。修改地址会清空密钥输入框，避免误发给另一个主机。
-4. 点 **FETCH MODELS** 获取模型；不支持列模型的服务可用 **MANUAL INPUT** 填写准确
+4. 点 **GET MODELS & AUTO CONFIG** 获取模型；不支持列模型的服务可用 **MANUAL** 填写准确
    模型 ID。列出来不等于账号一定有调用权限。
 5. 上面两套案例按各自的协议填写；其他配置可先选 **Auto (recommended)**。
    官方 OpenAI 地址走 Responses，Anthropic
    走 Messages，普通兼容服务默认走 Chat Completions。Auto 不会轮流试接口。
-6. 保存后点 **TEST CONNECTION / PROTOCOL**。这是真实的小请求，可能消耗额度；
-   文本测试成功不代表所有工具调用和游戏编辑功能都兼容。
+6. 在提供 **CAPABILITY TEST** 的版本中，可在 AI Config 运行能力测试，再点 **SAVE**。六项分别验证连接、联网搜索、图片理解、生图、卡带编辑、运行与输入。测试会发出真实请求，包括一次生图尝试，可能消耗付费额度。
+
+提供 **Reduce TPD** 的版本默认关闭此选项。开启后发送简版指南、按需查询工具参数，API 聊天还会精简较早的成功工具记录。每日额度由服务商决定。
 
 Endpoint 填服务商的**基础地址**，不要再附加 `/responses` 或 `/chat/completions`。
 上方表格列出了 Turbo8 内置默认值。远程地址必须使用 HTTPS；`localhost` 指运行

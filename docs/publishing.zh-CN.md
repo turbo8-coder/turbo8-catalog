@@ -12,9 +12,9 @@
 
 ## 发布到自己的 GitHub 源
 
-1. 在本指南点击 SAVE SOURCE TEMPLATE，解压模板。用自己的账号创建一个空的公开 GitHub 仓库，将解压内容放入仓库根目录。确认默认分支上有 .github/workflows/publish.yml；复制隐藏目录 .github 时不要遗漏。
+1. 在 Turbo8 的 PUBLISH 页面打开 Cartridge publishing guide，点击 SAVE SOURCE TEMPLATE，解压模板。用自己的账号创建一个空的公开 GitHub 仓库，将解压内容放入仓库根目录。确认默认分支上有 .github/workflows/publish.yml；复制隐藏目录 .github 时不要遗漏。
 
-2. 每张游戏分别选择 PUBLISH → CARTRIDGE ZIP，勾选 INCLUDE COVER IMAGE，再点击 EXPORT CARTRIDGE。将 ZIP 原样放进模板的 cartridges/ 目录，给每张卡带取不同的文件名。每个 ZIP 最大 32 MiB，封面为 256 × 144 PNG，最大 128 KiB。
+2. 每张游戏分别选择 PUBLISH → CARTRIDGE ZIP，勾选 INCLUDE COVER IMAGE，再点击 EXPORT CARTRIDGE。如需随卡带分享概念图、精灵表等中间素材，可勾选 INCLUDE AI WORK FILES；游戏截图不包含在内。将 ZIP 原样放进模板的 cartridges/ 目录，给每张卡带取不同的文件名。每个 ZIP 最大 32 MiB，封面为 256 × 144 PNG，最大 128 KiB。
 
 3. 将模板和卡带提交并推送到仓库的默认分支。在 GitHub 打开 Actions → Publish Turbo8 cartridges → Run workflow，在默认分支运行。成功后，到 Releases 打开标为 Latest 的版本，确认附件中有 catalog-v2.json。只提交文件不会自动发布。
 
