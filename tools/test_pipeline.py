@@ -537,6 +537,29 @@ class CoverTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'SHA-256'):
             p.cover_assets.publish({name: raw}, 'a' * 40, fake)
 
+    def test_pages_retry_fetches_the_manifest_and_cover_again(self):
+        raw = png(256, 144)
+        digest = hashlib.sha256(raw).hexdigest()
+        cover = dict(path='covers/' + digest + '.png', bytes=len(raw), sha256=digest)
+        manifest = dict(source_commit='a' * 40, cartridges=[dict(id='one', cover=cover)])
+        fetched = []
+        responses = [p.json_bytes(dict(manifest, cartridges=[])), p.json_bytes(manifest),
+                     b'stale cover', p.json_bytes(manifest), raw]
+
+        def fetch(url, timeout):
+            fetched.append(url)
+            return io.BytesIO(responses.pop(0))
+
+        with p.tempfile.TemporaryDirectory() as tmp:
+            expected = Path(tmp) / 'expected.json'
+            expected.write_bytes(p.json_bytes(manifest))
+            with patch.object(p.urllib.request, 'urlopen', fetch), patch.object(p.time, 'sleep') as sleep:
+                p.verify_pages(expected)
+        self.assertFalse(responses)
+        self.assertEqual(sleep.call_count, 2)
+        self.assertNotEqual(fetched[1], fetched[3])
+        self.assertNotEqual(fetched[2], fetched[4])
+
     def test_public_pngs_verified_not_only_manifest(self):
         raw = png(256, 144); digest = hashlib.sha256(raw).hexdigest()
         entries = [{'id': 'one', 'cover': {'path': 'covers/' + digest + '.png',
