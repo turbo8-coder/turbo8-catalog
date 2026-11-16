@@ -691,6 +691,25 @@ class TrackedSourceTests(unittest.TestCase):
             self.assertIsNone(source.resolve(dict(self.recipe, paused=True), first, p))
             latest.assert_not_called()
 
+    def test_tracked_review_receipt_matches_the_downloadable_zip(self):
+        import tempfile
+        source = self.source
+        cart = source.identity(self.recipe)
+        head = 'b' * 40
+        self.recipe['version'] = '1.0.1'  # The normalized review ZIP embeds the release version.
+        with tempfile.TemporaryDirectory() as temp, patch.object(source, 'read', return_value=self.raw):
+            meta, raw, _, _ = source.candidate(self.recipe, self.recipe, 'repo/', p)
+            output = Path(temp) / 'review'
+            p.write_review_artifact(output, meta, raw, head, source=self.recipe)
+            candidate = (output / (cart + '.zip')).read_bytes()
+            receipt = json.loads((output / 'review.json').read_bytes())
+            self.assertEqual(set(x.name for x in output.iterdir()), {'review.json', cart + '.zip'})
+            self.assertEqual((receipt['id'], receipt['author_id'], receipt['head_sha']), (cart, 123, head))
+            self.assertEqual((receipt['bytes'], receipt['sha256']),
+                             (len(candidate), hashlib.sha256(candidate).hexdigest()))
+            self.assertEqual(receipt['source']['sha256'], hashlib.sha256(self.raw).hexdigest())
+            self.assertNotEqual(receipt['source']['sha256'], receipt['sha256'])
+
     def test_failure_keeps_previous_game_and_unlisted_stays_hidden(self):
         import tempfile
         with tempfile.TemporaryDirectory() as temp:
