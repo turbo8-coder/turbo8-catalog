@@ -16,6 +16,8 @@ import urllib.error
 import urllib.request
 import zipfile
 import cover_assets
+import tracked_sources
+import sys
 import zlib
 from pathlib import Path
 import catalog_moderation as moderation
@@ -260,6 +262,25 @@ def check_pr(event_path, output):
             break
     require(len(changed) == current['changed_files'], 'Incomplete PR file list')
     require(0 < len(changed) <= MAX_FILES, 'PR must contain one cartridge and at most 128 changed files')
+    if len(changed) == 1 and changed[0]['filename'].startswith('tracked/'):
+        change = changed[0]
+        filename = change['filename'][8:]
+        require(change['status'] == 'added' and re.fullmatch(ID.pattern + r'\.json', filename),
+                'Submit one new tracking recipe')
+        tree = api(f"/repos/{pr['head']['repo']['full_name']}/git/trees/{pr['head']['sha']}")
+        subtree = next(x for x in tree['tree'] if x['path'] == 'tracked' and x['type'] == 'tree')
+        children = api(f"/repos/{pr['head']['repo']['full_name']}/git/trees/{subtree['sha']}")
+        member = next(x for x in children['tree'] if x['path'] == filename)
+        require(member['mode'] == '100644' and member['size'] <= 4096, 'Invalid recipe file')
+        blob = api(f"/repos/{pr['head']['repo']['full_name']}/git/blobs/{member['sha']}", 16384)
+        recipe = json.loads(base64.b64decode(blob['content']))
+        require(not Path('carts', filename[:-5]).exists(), 'Official identity already in use')
+        meta, raw, _, _ = tracked_sources.review(recipe, filename, pr['user']['id'], sys.modules[__name__])
+        require(api(f'/repos/{REPO}/pulls/{pr["number"]}')['head']['sha'] == pr['head']['sha'], 'PR changed')
+        output.mkdir(parents=True, exist_ok=True)
+        (output / (meta['id'] + '.zip')).write_bytes(raw)
+        (output / 'review.json').write_bytes(json_bytes(dict(recipe, head_sha=pr['head']['sha'])))
+        return
     ids = set()
     for item in changed:
         for path in [item['filename'], item.get('previous_filename', item['filename'])]:
@@ -268,6 +289,7 @@ def check_pr(event_path, output):
             ids.add(parts[1])
     require(len(ids) == 1, 'Submit one cartridge per PR')
     cart_id = ids.pop()
+    require(not Path('tracked', cart_id + '.json').exists(), 'This identity is managed by its author source')
     files, revision = tree_files(pr['head']['repo']['full_name'], pr['head']['sha'], cart_id)
     trusted_base = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
     prior, _ = tree_files(REPO, trusted_base, cart_id, metadata_only=True)
@@ -364,8 +386,9 @@ def release_asset(tag, filename, raw, commit):
 
 def build(root, output, publish=False, unlisted=None):
     require(not output.exists(), 'Output directory must be new')
+    previous = moderation.current_catalog() if publish else {"cartridges": []}
     if unlisted is None:
-        unlisted = moderation.ledger(moderation.current_catalog()) if publish else {}
+        unlisted = moderation.ledger(previous)
     moderation.ledger({'unlisted': unlisted})
     shutil.copytree(root / 'docs', output)
     (output / '.nojekyll').touch()
@@ -384,6 +407,12 @@ def build(root, output, publish=False, unlisted=None):
         entries[directory.name] = {'id': directory.name, 'title': meta['title'], 'version': meta['version'], 'tag': tag, 'asset': asset, 'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest(), 'resolution': resolution, 'author_id': meta['author_id'], 'summary': meta['summary'], 'submission_revision': revision}
         (output / 'covers').mkdir(exist_ok=True)
         (output / 'covers' / (directory.name + '.png')).write_bytes(cover)
+    if publish and (root / "tracked").is_dir():
+        prior_tracked = dict(previous.get("hidden_tracked", {}))
+        prior_tracked.update({x["id"]: x for x in previous["cartridges"] if "source_sha256" in x})
+        manifest["hidden_tracked"] = {k: v for k, v in prior_tracked.items() if k in unlisted}
+        previous = dict(previous, cartridges=list(prior_tracked.values()))
+        tracked_sources.collect(root, output, entries, previous, unlisted, commit, sys.modules[__name__])
     # All curated and reviewed entries share one immutable thumbnail namespace.
     covers = cover_assets.generate(list(entries.values()), output)
     if publish:

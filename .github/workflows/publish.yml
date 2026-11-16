@@ -2,7 +2,9 @@ name: Publish catalog
 on:
   push:
     branches: [main]
-    paths: ['carts/**', 'docs/**', 'tools/**', '.github/workflows/publish.yml']
+    paths: ['tracked/**', 'carts/**', 'docs/**', 'tools/**', '.github/workflows/publish.yml']
+  schedule:
+    - cron: '23 */6 * * *'
   workflow_dispatch:
 permissions:
   contents: read
@@ -10,7 +12,24 @@ concurrency:
   group: catalog-publication
   cancel-in-progress: false
 jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      publish: ${{ steps.check.outputs.publish }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: main
+          sparse-checkout: tracked
+          persist-credentials: false
+      - id: check
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" != schedule ]] || compgen -G 'tracked/*.json' > /dev/null; then
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
   build:
+    needs: check
+    if: needs.check.outputs.publish == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:

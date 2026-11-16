@@ -2,7 +2,9 @@
 
 Step-by-step publishing guides: [English](docs/publishing.en.md) · [简体中文](docs/publishing.zh-CN.md).
 
-Open your cartridge and choose **PUBLISH → ONLINE (SUBMIT FOR REVIEW) → CONTINUE TO ONLINE**. After completing the form, choose **SUBMIT FOR REVIEW**. The **Cartridge publishing guide** in PUBLISH also explains how to distribute games from your own GitHub repository. GitHub authentication uses your own account. Every submission is public and reviewed before publication.
+For a tracked game, publish to your own GitHub source, open it in Online and use **Source → Request official listing**. Submit one prefilled tracking file and review ZIP per game (the workflow generates the ZIP). After approval, publish updates in your own repository. The official catalog checks every six hours. The repository owner must have permission to distribute the game. A maintainer can pause a game by setting `"paused": true` in its tracking file, or unlist it using the existing moderation workflow.
+
+For snapshot submissions, open your cartridge and choose **PUBLISH → ONLINE (SUBMIT FOR REVIEW) → CONTINUE TO ONLINE**. After completing the form, choose **SUBMIT FOR REVIEW**. The **Cartridge publishing guide** in PUBLISH also explains how to distribute games from your own GitHub repository. GitHub authentication uses your own account. Every submission is public and reviewed before publication.
 
 One pull request changes one `carts/u<GitHub numeric user ID>-<32 lowercase hex>/` directory. The directory contains `submission.json` and `cartridge/` with the expanded Turbo8 ZIP. Authors must own or have permission to distribute all submitted code, artwork and audio. No separate code or asset permission fields are collected. Keep any required attribution in the cartridge.
 

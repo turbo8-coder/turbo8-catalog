@@ -3,6 +3,10 @@ Turbo8 community cartridge catalog and versioned downloads
 
 [First-time setup / 首次设置](docs/first-time-guide.md) · [WorkBuddy](docs/workbuddy-setup.md) · [Publish a cartridge](docs/publishing.en.md) · [发布卡带](docs/publishing.zh-CN.md)
 
+## Author-source updates
+
+An approved `tracked/<id>.json` follows one cartridge in one author repository. First review locks the repository and owner IDs, cartridge ID, version and ZIP digest. The scheduled publisher validates and mirrors subsequent versions. Rejected updates appear in the public build summary and leave the previous version available. Other cartridges in the same repository require separate approval.
+
 ## Automated submission checks
 
 The `Review cartridge` workflow executes tooling from trusted `main`, not from

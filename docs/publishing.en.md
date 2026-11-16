@@ -2,6 +2,10 @@
 
 ## Submit to the official source
 
+For automatic updates, publish to your own GitHub source first (next topic). Open that source in ONLINE, reopen SOURCE, select one game and choose REQUEST OFFICIAL LISTING. Sign in on GitHub as the repository owner and propose the prefilled file as a pull request. After initial review the official catalog checks for releases every six hours. Replace the same ZIP in your source and publish there for future updates. Each additional game needs its own listing request. Check Publish catalog → build → job summary if an update is delayed.
+
+For a one-time snapshot without an author repository, use the following steps.
+
 1. Open your game and choose PUBLISH → ONLINE (SUBMIT FOR REVIEW) → CONTINUE TO ONLINE. You can also open PUBLISH from the game’s library menu (…). Continuing saves your current edits. A built-in game becomes a Player copy.
 
 2. Sign in with your GitHub account and enter a title and version such as 1.0.0. If the cover is missing, open the game’s menu under PLAYER and choose EDIT COVER. Confirm that you have permission to share the code, artwork and audio, then select SUBMIT FOR REVIEW.

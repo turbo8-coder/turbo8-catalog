@@ -657,4 +657,59 @@ class PublicationTests(unittest.TestCase):
             p.release_asset('test-tag', 'fixture.zip', b'zip', 'a' * 40)
 
 
+class TrackedSourceTests(unittest.TestCase):
+    def setUp(self):
+        self.source = p.tracked_sources
+        self.recipe = dict(repository_id=456, owner_id=123, cart_id='game-a',
+                           version='1.0.0', tag='release-1', asset='game-a.zip')
+        self.raw = p.validate(fixture(), CART)[1]
+        self.recipe['sha256'] = hashlib.sha256(self.raw).hexdigest()
+
+    def test_first_review_one_game_and_follow_updates(self):
+        source = self.source
+        with patch.object(source, 'upstream', return_value='repo/'), patch.object(source, 'read', return_value=self.raw), patch.object(source, 'latest') as latest:
+            latest.return_value = self.recipe
+            filename = source.identity(self.recipe) + '.json'
+            source.review(self.recipe, filename, 123, p)
+            with self.assertRaises(ValueError):
+                source.review(self.recipe, filename, 321, p)
+            latest.reset_mock()
+            first = source.resolve(self.recipe, None, p)[0]
+            latest.assert_not_called()
+            self.assertIsNone(source.resolve(self.recipe, first, p))
+            latest.return_value = dict(self.recipe, version='1.0.1')
+            second = source.resolve(self.recipe, first, p)[0]
+            self.assertEqual((second['id'], second['version']), (first['id'], '1.0.1'))
+            with self.assertRaises(ValueError):
+                source.resolve(self.recipe, dict(second, version='1.0.2'), p)
+            latest.return_value = dict(self.recipe, sha256='0'*64)
+            with self.assertRaises(ValueError):
+                source.resolve(self.recipe, first, p)
+            with self.assertRaises(ValueError):
+                source.resolve(dict(self.recipe, sha256='0'*64), None, p)
+            latest.reset_mock()
+            self.assertIsNone(source.resolve(dict(self.recipe, paused=True), first, p))
+            latest.assert_not_called()
+
+    def test_failure_keeps_previous_game_and_unlisted_stays_hidden(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / 'tracked').mkdir()
+            cart = self.source.identity(self.recipe)
+            (root / 'tracked' / (cart + '.json')).write_text(json.dumps(self.recipe))
+            cover = fixture()['cartridge/cover.png']
+            prior = dict(id=cart, version='1.0.0', cover=dict(sha256=hashlib.sha256(cover).hexdigest()))
+            previous = dict(cartridges=[prior])
+            entries = {}
+            with patch.object(self.source, 'resolve', side_effect=ValueError('missing ZIP')) as resolve, patch.object(self.source, 'read', return_value=cover):
+                self.source.collect(root, root, entries, previous, {}, 'commit', p)
+                self.assertEqual(entries, {cart: prior})
+                resolve.reset_mock()
+                entries.clear()
+                self.source.collect(root, root, entries, previous, {cart: {}}, 'commit', p)
+                resolve.assert_not_called()
+                self.assertEqual(entries, {})
+
+
 if __name__ == '__main__': unittest.main()

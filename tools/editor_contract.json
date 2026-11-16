@@ -262,7 +262,7 @@
   "source_sha256": {
     "Editor/cartridge_cover.gd": "9616189ddb930fc9f9d160418282ffc949a097c536510e01455a8abc3953d72b",
     "Editor/display_config.gd": "5647c72081539dcf28a19412b77616ae87232e35206de9832884b917e22cf1bb",
-    "Editor/document.gd": "230d71a03cb7ee99dbcb49190c416ecd7c39725a3fda038d61c4e20d2fea535f",
+    "Editor/document.gd": "1db68a219256d3c3a3bcc14d916c7e1b93e02a70f6a17e8874b24b18cb37ce6e",
     "Editor/effects_panel.gd": "39eb88fbe7ebf002af10b2d46f98fe027093cfdec3feec4cced84d41770fce8e",
     "Editor/image_resources.gd": "f79e6c6b6dc64a5829f7e79a9b25be6bc51a11d6e37169e40f0165694840572b",
     "Editor/input_config.gd": "02d130dba33e30bf415d4c1a7f0781ee01654a71c5c80d54142d1dedad12ff15",

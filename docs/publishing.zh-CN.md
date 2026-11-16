@@ -2,6 +2,10 @@
 
 ## 提交到官方源
 
+如需自动更新，先按下一节发布到自己的 GitHub 源。在 ONLINE 打开该源，再打开 SOURCE，选中一张卡带，点击 REQUEST OFFICIAL LISTING。用仓库所有者账号登录 GitHub，把预填的文件作为拉取请求提交。首次审核通过后，官方源每六小时检查一次。以后替换作者源里的同名 ZIP 并发布即可。同仓库的其他卡带可单独申请。更新延迟时可在官方仓库 Actions → Publish catalog → build 的任务摘要查看原因。
+
+没有作者仓库也可以按以下步骤投稿单个快照。
+
 1. 打开作品，选择 PUBLISH → ONLINE (SUBMIT FOR REVIEW) → CONTINUE TO ONLINE。也可以从卡带库里的作品菜单（…）进入 PUBLISH。继续时会保存当前修改；内置作品会另存为 Player 副本。
 
 2. 用自己的 GitHub 账号登录，填写标题和版本（例如 1.0.0）。如果缺少封面，回到 PLAYER，在作品菜单里选择 EDIT COVER。确认自己有权公开分享代码、画面和声音后，勾选分享许可，点击 SUBMIT FOR REVIEW。
