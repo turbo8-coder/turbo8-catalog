@@ -1,8 +1,12 @@
 # Publish a Turbo8 cartridge
 
+[简体中文](publishing.zh-CN.md) · [Guide home / 指南首页](publishing.md)
+
 ## Submit to the official source
 
 For automatic updates, publish to your own GitHub source first (next topic). Open that source in ONLINE, reopen SOURCE, select one game and choose REQUEST OFFICIAL LISTING. Sign in on GitHub as the repository owner and propose the prefilled file as a pull request. After initial review the official catalog checks for releases every six hours. Replace the same ZIP in your source and publish there for future updates. Each additional game needs its own listing request. Check Publish catalog → build → job summary if an update is delayed.
+
+For official listing, GitHub checks the applicant, source ownership and pinned release and generates a review ZIP. An official maintainer checks attribution and distribution rights, plays the game and decides whether to merge. Later releases of the same cartridge are validated automatically. A failed update leaves the previous version available.
 
 For a one-time snapshot without an author repository, use the following steps.
 
@@ -27,3 +31,11 @@ For a one-time snapshot without an author repository, use the following steps.
 5. Replace a ZIP under the same filename and run the workflow to release an update. Changed games advance one patch version. Unchanged games keep their versions. To unlist a game, remove its ZIP and publish again. Keep old releases because other games may still use their assets.
 
 If adding the source fails, check that the repository is public, the workflow succeeded and the Latest release contains the catalog. You publish directly to your own source. Submit a game separately for review to include it in the default official source.
+
+## Who reviews an author source?
+
+The repository owner chooses which cartridges to publish, who can contribute and when to release an update. Players add that source themselves. Publishing to an author source requires no Turbo8 approval. Apply separately for each game you want listed in the official source.
+
+If you maintain a source alone, you can publish your own games directly. For a shared source, ask contributors to open a pull request with their ZIP and credits. Before merging, check distribution rights and attribution, open the ZIP in Turbo8, and play it. Merge approved changes, then run Publish Turbo8 cartridges on the default branch. You can apply the same process to updates. To require approval, configure a GitHub branch rule for the default branch and restrict who may publish releases.
+
+The template checks package structure, scripts listed in the index, cover and size limits. These checks do not establish ownership or playability. To remove a game from your source, remove its ZIP and publish again. For a game also listed in the official source, contact the official maintainer to unlist it there separately.

@@ -1,7 +1,7 @@
 # turbo8-catalog
 Turbo8 community cartridge catalog and versioned downloads
 
-[First-time setup / 首次设置](docs/first-time-guide.md) · [WorkBuddy](docs/workbuddy-setup.md) · [Publish a cartridge](docs/publishing.en.md) · [发布卡带](docs/publishing.zh-CN.md)
+[First-time setup / 首次设置](docs/first-time-guide.md) · [WorkBuddy](docs/workbuddy-setup.md) · [卡带发布指南 · Cartridge publishing guide](docs/publishing.md)
 
 ## Author-source updates
 

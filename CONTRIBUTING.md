@@ -1,6 +1,6 @@
 # Submit a Turbo8 cartridge
 
-Step-by-step publishing guides: [English](docs/publishing.en.md) · [简体中文](docs/publishing.zh-CN.md).
+[卡带发布指南 · Cartridge publishing guide](docs/publishing.md)
 
 For a tracked game, publish to your own GitHub source, open it in Online and use **Source → Request official listing**. Submit one prefilled tracking file and review ZIP per game (the workflow generates the ZIP). After approval, publish updates in your own repository. The official catalog checks every six hours. The repository owner must have permission to distribute the game. A maintainer can pause a game by setting `"paused": true` in its tracking file, or unlist it using the existing moderation workflow.
 
