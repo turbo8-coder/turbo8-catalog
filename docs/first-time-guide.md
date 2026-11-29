@@ -1,5 +1,7 @@
 # Turbo8 First-time Guide
 
+[网络电视卡带、资源导入和文件夹操作 · Network TV, resource imports and folders](network-tv.md)
+
 [English](#english) · [中文](#中文)
 
 ## English
