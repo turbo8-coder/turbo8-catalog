@@ -4,17 +4,17 @@
 
 ## 观看与换台
 
-1. 在 PLAYER 打开 Turbo TV。方向键选择频道，A 收看，B 停止。触屏可点底部两侧选台，点画面收看。
-2. 桌面版首次连接一个频道域名时点 **CONNECT**。授权在本次卡带运行期间有效。DW English 是直播，Big Buck Bunny 是用于检查播放的点播样片。
+1. 在 PLAYER 打开 Turbo TV，首台 DW English 会自动开始缓冲。方向键选择频道，A 收看，B 停止。触屏可点底部两侧选台，点画面收看。
+2. 原版卡带的预设频道可以直接收看，包括 CCTV-4 美洲、大爱电视、CGTN Documentary 和 TV5MONDE Chefs。Big Buck Bunny 是点播样片。添加自定义地址或修改调台脚本后，桌面版首次连接相应域名时点 **CONNECT**。
 3. 打开编辑器的 **RESOURCES → channels.json**。每个频道有显示名 `name`、类别 `kind` 和公开 HTTPS HLS 播放地址 `url`。填入播放清单地址，保存卡带并重新运行。频道选择逻辑在 **CODE → tuner.js**，画面布局在 **screen.js**。
 
 ## 各端播放条件
 
 | 平台 | 播放条件 |
 | --- | --- |
-| macOS / Windows 桌面 | 安装 FFmpeg，使 Turbo8 能在 PATH 找到它。macOS 也会查找 Homebrew 的标准位置。支持含视频的明文 MPEG-TS HLS，可带复用音频。适配卡带的解码输出是 256×144、15 fps。单段最多 20 秒、8 MiB。 |
+| macOS / Windows 桌面 | 应用自带对应架构的解码器，玩家直接打开卡带即可。支持 Apple Silicon、Intel Mac 和 Windows x64。支持含视频的明文 MPEG-TS HLS，可带复用音频。适配卡带的解码输出是 256×144、15 fps。单段最多 20 秒、8 MiB。 |
 | Web 游戏导出 | 从 PUBLISH 导出 Web Game，将 ZIP 解压并通过 HTTP(S) 提供。支持 MSE 的浏览器使用导出包内的 hls.js，也可使用浏览器原生 HLS。流的播放清单和分片服务都要允许跨域读取，并使用浏览器可解码的格式。 |
-| Android | 可在支持 HLS 的手机浏览器打开 Web 导出。独立游戏 APK 的 WebView 导出模板为使用流的游戏添加网络权限。原生 Turbo8 Android 编辑器缺少桌面 FFmpeg 后端时会报告不可播放。 |
+| Android | 可在支持 HLS 的手机浏览器打开 Web 导出。独立游戏 APK 的 WebView 导出模板为使用流的游戏添加网络权限。原生 Turbo8 Android 编辑器暂未提供网络电视解码器。 |
 
 源站、地区、网络和设备编解码能力都会影响可播放性。验收时区分有画面、有音轨、实际听感，以及具体的平台和浏览器。
 
@@ -43,8 +43,8 @@ function _update() {
 
 ## English
 
-In PLAYER, open Turbo TV. Use the arrows to browse, A to tune, and B to stop. Touch the lower corners to select a station and tap the picture to tune. Approve the first desktop connection to each station host. Edit **RESOURCES → channels.json**, save, and run again. The tuner and screen are ordinary editable JavaScript files.
+Open Turbo TV in PLAYER to start the first station automatically. Use the arrows to browse, A to tune, and B to stop. Touch the lower corners to select a station and tap the picture to tune. Desktop opens the stock presets directly and asks before connecting to custom station hosts. Edit **RESOURCES → channels.json**, save, and run again. The tuner and screen are ordinary editable JavaScript files.
 
-Desktop playback requires FFmpeg on PATH and clear multiplexed MPEG-TS HLS. Standalone Web exports include hls.js for MSE or use native HLS. Serve the extracted export over HTTP(S) and choose an HTTPS source with CORS-enabled playlists and segments. Android browsers and the standalone WebView depend on device codec support. The native Android editor reports streaming unavailable without a decoder.
+The macOS and Windows x64 builds include a decoder for clear multiplexed MPEG-TS HLS. Standalone Web exports include hls.js for MSE or use native HLS. Serve the extracted export over HTTP(S) and choose an HTTPS source with CORS-enabled playlists and segments. Android browsers and the standalone WebView depend on device codec support. The native Android editor reports streaming unavailable without a decoder.
 
 In CODE and RESOURCES, use the FOLDER toolbar to create, rename, move or recursively delete a directory. In RESOURCES, IMPORT accepts single files, multiple files or a directory tree. Check script references after changing paths.
